@@ -3,7 +3,8 @@ name: Build NEXA APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
@@ -33,7 +34,7 @@ jobs:
           test -n "$ZIP_FILE"
           mkdir -p /tmp/nexa
           unzip -q "$ZIP_FILE" -d /tmp/nexa
-          PROJECT_DIR=$(dirname "$(find /tmp/nexa -name settings.gradle | head -n 1)")
+          PROJECT_DIR=$(dirname "$(find /tmp/nexa -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)")
           test -n "$PROJECT_DIR"
           cp -a "$PROJECT_DIR"/. .
 
